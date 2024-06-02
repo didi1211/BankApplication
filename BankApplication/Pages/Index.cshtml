@@ -1,0 +1,14 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<h1>Welcome to our bank!</h1>
+
+<h2>Statistics:</h2>
+<p>Number of customers: @Model.CustomerCount</p>
+<p>Number of accounts: @Model.AccountCount</p>
+<p>Total balance of accounts: @Model.TotalBalance kr</p>
+
+
