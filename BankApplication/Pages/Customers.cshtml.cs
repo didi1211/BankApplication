@@ -1,21 +1,18 @@
-using BankApplication.BankAppData;
+using BankApplication.Services;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using System.Collections.Generic;
-using System.Linq;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
+
 
 namespace BankApplication.Pages
 {
     public class CustomersModel : PageModel
     {
-        private readonly BankAppDataContext _dbContext;
+        private readonly ICustomerService _customerService;
 
-        public CustomersModel(BankAppDataContext dbContext)
+        public CustomersModel(ICustomerService customerService)
         {
-            _dbContext = dbContext;
+            _customerService = customerService;
         }
 
-        // CustomerViewModel.cs
         public class CustomersViewModel
         {
             public int CustomerId { get; set; }
@@ -26,11 +23,29 @@ namespace BankApplication.Pages
             public string? NationalId { get; set; }
         }
 
-        public List<CustomersViewModel> Customers { get; set; } = new List<CustomersViewModel>();
+        public string Q { get; set; }
 
-        public void OnGet(string sortColumn, string sortOrder)
+
+        public List<CustomersViewModel> Customers { get; set; } = new List<CustomersViewModel>();
+        public string SortColumn { get; set; } = string.Empty;
+        public string SortOrder { get; set; } = string.Empty;
+        public int CurrentPage { get; set; }
+
+        public void OnGet(int categoryId, string sortColumn,
+            string sortOrder, int pageNo, string q)
         {
-            var query = _dbContext.Customers.Select(c => new CustomersViewModel
+            Q = q;
+
+            if (pageNo <= 0)
+                pageNo = 1;
+
+            CurrentPage = pageNo;
+            SortColumn = sortColumn ?? "Givenname";
+            SortOrder = sortOrder ?? "asc";
+
+            var customers = _customerService.GetCustomers(SortColumn, SortOrder, pageNo, q);
+
+            Customers = customers.Select(c => new CustomersViewModel
             {
                 CustomerId = c.CustomerId,
                 Givenname = c.Givenname,
@@ -38,51 +53,7 @@ namespace BankApplication.Pages
                 Streetaddress = c.Streetaddress,
                 City = c.City,
                 NationalId = c.NationalId
-            });
-
-            if (sortColumn == "Givenname")
-            {
-                if (sortOrder == "asc")
-                    query = query.OrderBy(c => c.Givenname);
-                else if (sortOrder == "desc")
-                    query = query.OrderByDescending(c => c.Givenname);
-            }
-            else if (sortColumn == "Surname")
-            {
-                if (sortOrder == "asc")
-                    query = query.OrderBy(c => c.Surname);
-                else if (sortOrder == "desc")
-                    query = query.OrderByDescending(c => c.Surname);
-            }
-            else if (sortColumn == "Streetaddress")
-            {
-                if (sortOrder == "asc")
-                    query = query.OrderBy(c => c.Streetaddress);
-                else if (sortOrder == "desc")
-                    query = query.OrderByDescending(c => c.Streetaddress);
-            }
-            else if (sortColumn == "City")
-            {
-                if (sortOrder == "asc")
-                    query = query.OrderBy(c => c.City);
-                else if (sortOrder == "desc")
-                    query = query.OrderByDescending(c => c.City);
-            }
-           
-            else if (sortColumn == "NationalId")
-            {
-                if (sortOrder == "asc")
-                    query = query.OrderBy(c => c.NationalId);
-                else if (sortOrder == "desc")
-                    query = query.OrderByDescending(c => c.NationalId);
-            }
-
-            Customers = query.ToList();
-
+            }).ToList();
         }
-
-
     }
-
-    
 }

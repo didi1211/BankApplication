@@ -3,6 +3,16 @@
 
 <h1>Our Customers</h1>
 
+<h3>Page @Model.CurrentPage</h3>
+@* Search *@
+<form method="get">
+    <input type="text" name="q" value="@Model.Q" placeholder="Search..." />
+    <input type="hidden" name="sortColumn" value="@Model.SortColumn" />
+    <input type="hidden" name="sortOrder" value="@Model.SortOrder" />
+    <input type="submit" value="Search" />
+</form>
+
+
 <table class="table table-striped">
     <thead>
         <tr>
@@ -10,83 +20,90 @@
             <th scope="col">
                 Name
                 <a asp-page="/Customers"
+                   asp-route-q="@Model.Q"
                    asp-route-sortColumn="Givenname"
                    asp-route-sortOrder="asc"
+                   asp-route-pageNo="@Model.CurrentPage"
                    style="text-decoration:none">
                     <i class="fa-solid fa-angle-up"></i>
                 </a>
                 <a asp-page="/Customers"
+                   asp-route-q="@Model.Q"
                    asp-route-sortColumn="Givenname"
                    asp-route-sortOrder="desc"
+                   asp-route-pageNo="@Model.CurrentPage"
                    style="text-decoration:none">
                     <i class="fa-solid fa-angle-down"></i>
                 </a>
             </th>
-
             <th scope="col">
                 Surname
                 <a asp-page="/Customers"
                    asp-route-sortColumn="Surname"
                    asp-route-sortOrder="asc"
+                   asp-route-pageNo="@Model.CurrentPage"
                    style="text-decoration:none">
                     <i class="fa-solid fa-angle-up"></i>
                 </a>
                 <a asp-page="/Customers"
                    asp-route-sortColumn="Surname"
                    asp-route-sortOrder="desc"
+                   asp-route-pageNo="@Model.CurrentPage"
                    style="text-decoration:none">
                     <i class="fa-solid fa-angle-down"></i>
                 </a>
             </th>
-
             <th scope="col">
                 Streetaddress
                 <a asp-page="/Customers"
                    asp-route-sortColumn="Streetaddress"
                    asp-route-sortOrder="asc"
+                   asp-route-pageNo="@Model.CurrentPage"
                    style="text-decoration:none">
                     <i class="fa-solid fa-angle-up"></i>
                 </a>
                 <a asp-page="/Customers"
                    asp-route-sortColumn="Streetaddress"
                    asp-route-sortOrder="desc"
+                   asp-route-pageNo="@Model.CurrentPage"
                    style="text-decoration:none">
                     <i class="fa-solid fa-angle-down"></i>
                 </a>
             </th>
-
             <th scope="col">
                 City
                 <a asp-page="/Customers"
                    asp-route-sortColumn="City"
                    asp-route-sortOrder="asc"
+                   asp-route-pageNo="@Model.CurrentPage"
                    style="text-decoration:none">
                     <i class="fa-solid fa-angle-up"></i>
                 </a>
                 <a asp-page="/Customers"
                    asp-route-sortColumn="City"
                    asp-route-sortOrder="desc"
+                   asp-route-pageNo="@Model.CurrentPage"
                    style="text-decoration:none">
                     <i class="fa-solid fa-angle-down"></i>
                 </a>
             </th>
-
             <th scope="col">
                 National Id
                 <a asp-page="/Customers"
                    asp-route-sortColumn="NationalId"
                    asp-route-sortOrder="asc"
+                   asp-route-pageNo="@Model.CurrentPage"
                    style="text-decoration:none">
                     <i class="fa-solid fa-angle-up"></i>
                 </a>
                 <a asp-page="/Customers"
                    asp-route-sortColumn="NationalId"
                    asp-route-sortOrder="desc"
+                   asp-route-pageNo="@Model.CurrentPage"
                    style="text-decoration:none">
                     <i class="fa-solid fa-angle-down"></i>
                 </a>
             </th>
-
             <th>Action</th>
         </tr>
     </thead>
@@ -100,8 +117,37 @@
                 <td>@cus.Streetaddress</td>
                 <td>@cus.City</td>
                 <td>@cus.NationalId</td>
-                <td><a asp-page="/CustomerDetails" asp-route-id="@cus.CustomerId" class="btn btn-primary">View</a></td>
+                <td>
+                    <a asp-page="/CustomerPage" asp-route-id="@cus.CustomerId" class="btn btn-primary">View</a>
+                </td>
             </tr>
         }
+        <tr>
+            <td>
+                @if (Model.CurrentPage != 1)
+                {
+                    <a class="btn btn-secondary"
+                       asp-page="/Customers"
+                       asp-route-sortColumn="@Model.SortColumn"
+                       asp-route-sortOrder="@Model.SortOrder"
+                       asp-route-pageNo="@(Model.CurrentPage - 1)">
+                        Prev
+                    </a>
+                }
+            </td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>
+                <a class="btn btn-secondary"
+                   asp-page="/Customers"
+                   asp-route-sortColumn="@Model.SortColumn"
+                   asp-route-sortOrder="@Model.SortOrder"
+                   asp-route-pageNo="@(Model.CurrentPage + 1)">
+                    Next
+                </a>
+            </td>
+        </tr>
     </tbody>
 </table>

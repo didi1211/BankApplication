@@ -1,0 +1,34 @@
+﻿@page
+@model BankApplication.Pages.CustomerPageModel
+@{
+    ViewData["Title"] = "Customer Details";
+}
+
+<h1>@Model.Customer.Givenname @Model.Customer.Surname</h1>
+
+<div>
+   
+    <p><strong>Street Address:</strong> @Model.Customer.Streetaddress</p>
+    <p><strong>City:</strong> @Model.Customer.City</p>
+    <p><strong>Zipcode:</strong> @Model.Customer.Zipcode</p>
+    <p><strong>Country:</strong> @Model.Customer.Country</p>
+    <p><strong>Country Code:</strong> @Model.Customer.CountryCode</p>
+    <p><strong>National Id:</strong> @Model.Customer.NationalId</p>
+    <p><strong>Gender:</strong> @Model.Customer.Gender</p>
+    <p><strong>Birthday:</strong> @Model.Customer.Birthday</p>
+    <p><strong>Telephone Country Code:</strong> @Model.Customer.Telephonecountrycode</p>
+    <p><strong>Telephone Number:</strong> @Model.Customer.Telephonenumber</p>
+    <p><strong>Email Address:</strong> @Model.Customer.Emailaddress</p>
+</div>
+
+
+<h1>Customer Accounts</h1>
+      
+
+
+    <a asp-page="/CustomerAccount"><strong>Account Number:</strong> @Model.Account.AccountId </a>
+    <p><strong>Balance</strong> @Model.Account.Balance</p>
+
+
+
+    <a asp-page="/Customers" class="btn btn-secondary">Back</a>

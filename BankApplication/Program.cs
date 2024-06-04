@@ -2,6 +2,7 @@ using BankApplication.BankAppData;
 using BankApplication.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using BankApplication.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +21,19 @@ builder.Services.AddTransient<DataInitializer>();
 
 builder.Services.AddDbContext<BankAppDataContext>(options =>
 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Lägg till min CustomerService
+builder.Services.AddTransient<ICustomerService, CustomerService>();
+
+// Lägg till min AccountService
+builder.Services.AddTransient<IAccountService, AccountService>();
+
+// Lägg till min ProductService
+
+
+
+
+
 
 var app = builder.Build();
 
