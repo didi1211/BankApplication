@@ -26,8 +26,15 @@
       
 
 
-    <a asp-page="/CustomerAccount"><strong>Account Number:</strong> @Model.Account.AccountId </a>
-    <p><strong>Balance</strong> @Model.Account.Balance</p>
+@foreach (var account in Model.Accounts)
+{
+    <div>
+        <a asp-page="/CustomerAccount" asp-route-id="@account.AccountId">
+            <strong>Account Number:</strong> @account.AccountId
+        </a>
+        <p><strong>Balance:</strong> @account.Balance</p>
+    </div>
+}
 
 
 

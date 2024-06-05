@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using BankApplication.BankAppData;
 using BankApplication.Data;
@@ -16,12 +18,8 @@ namespace BankApplication.Pages
             _context = context;
         }
 
-      
         public Customer Customer { get; set; }
-        public Account Account { get; set; }
-
-       
-
+        public IList<Account> Accounts { get; set; }
 
         public async Task<IActionResult> OnGetAsync(int id)
         {
@@ -32,16 +30,9 @@ namespace BankApplication.Pages
                 return NotFound();
             }
 
-            Account = await _context.Accounts.FindAsync(id);
-
-            if (Account == null)
-            {
-                return NotFound();
-            }
-
-
-
-
+            Accounts = await _context.Accounts
+                .Where(a => a.Dispositions.Any(d => d.CustomerId == id))
+                .ToListAsync();
 
             return Page();
         }
