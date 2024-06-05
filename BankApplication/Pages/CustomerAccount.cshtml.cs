@@ -2,8 +2,6 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using BankApplication.BankAppData;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace BankApplication.Pages
 {
@@ -47,20 +45,24 @@ namespace BankApplication.Pages
             AccountId = account.AccountId;
             AccountBalance = account.Balance;
 
-            Transactions = account.Transactions.Select(t => new TransactionModel
-            {
-                TransactionId = t.TransactionId,
-                Date = t.Date,
-                Type = t.Type,
-                Operation = t.Operation,
-                Amount = t.Amount,
-                Balance = t.Balance,
-                Symbol = t.Symbol,
-                Bank = t.Bank,
-                Account = t.Account
-            }).ToList();
+            
+            Transactions = account.Transactions
+                .OrderByDescending(t => t.Date)
+                .Select(t => new TransactionModel
+                {
+                    TransactionId = t.TransactionId,
+                    Date = t.Date,
+                    Type = t.Type,
+                    Operation = t.Operation,
+                    Amount = t.Amount,
+                    Balance = t.Balance,
+                    Symbol = t.Symbol,
+                    Bank = t.Bank,
+                    Account = t.Account
+                }).ToList();
 
             return Page();
         }
+
     }
 }
