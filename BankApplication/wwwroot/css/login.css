@@ -1,0 +1,63 @@
+﻿
+.container {
+    margin: 50px;
+    background-color: white;
+    color: black;
+    display: grid;
+    place-items: center;
+    align-items: center;
+    padding-right: 50px;
+    padding-left: 50px;
+    
+}   
+
+form {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-group {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding-bottom: 10px;
+}
+
+    .form-group label {
+        grid-row: 1;
+        padding-top: 5px;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .form-group input {
+        grid-row: 2;
+        border-radius: 8px;
+        border: 1px, solid;
+        border-color: gray;
+        padding: 10px;
+    }
+
+
+
+button {
+    border-radius: 8px;
+    border: 1px, solid;
+    border-color: gray;
+    padding: 5px;
+    background-color: rebeccapurple;
+    color: white;
+    transition: color 0.3s ease;
+}
+
+
+
+a {
+    color: rebeccapurple;
+    text-decoration: none;
+}
+
+a:hover{
+    text-decoration: underline;
+}
+

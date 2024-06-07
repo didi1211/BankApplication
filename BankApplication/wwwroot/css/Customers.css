@@ -1,0 +1,114 @@
+﻿
+.container {
+    margin-top: 50px;
+}
+
+.table {
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+i {
+    text-decoration: none;
+}
+
+.table thead {
+    background-color: #6a1b9a;
+    color: white;
+}
+
+.table th,
+.table td {
+    vertical-align: middle;
+    text-align: center;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.table thead th {
+    position: relative;
+    border-bottom: 2px solid #ddd;
+}
+
+    .table thead th .fa {
+        margin-left: 5px;
+    }
+
+.fa-angle-down,
+.fa-angle-up {
+    margin-left: 5px;
+    color: white;
+    text-decoration: none;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-primary,
+.btn-secondary {
+    background-color: #6a1b9a;
+    border-radius: 10px;
+    border: none;
+    color: white;
+    padding: 10px;
+    transition: background-color 0.3s, transform 0.3s;
+    text-decoration: none;
+}
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+        background-color: #4a0072;
+    }
+
+    .btn-primary:focus,
+    .btn-secondary:focus {
+        box-shadow: 0 0 5px rgba(106, 27, 154, 0.8);
+        outline: none;
+    }
+
+.form-inline {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-right: 10px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+    .pagination a {
+        background-color: #6a1b9a;
+        color: white;
+        border-radius: 8px;
+        padding: 10px 20px;
+        margin: 0 5px;
+        text-decoration: none;
+        transition: background-color 0.3s, transform 0.3s;
+    }
+
+        .pagination a:hover {
+            background-color: #4a0072;
+        }
+
+    .pagination span {
+        color: white;
+        margin: 0 10px;
+    }
+
+

@@ -1,8 +1,25 @@
-﻿@page
+﻿@page "{accountId:int}"
 @model BankApplication.Pages.TransactionModel
-@{
-}
 
-<h1>Transaction</h1>
 
+<div class="container">
+
+    <h1>Transfer</h1>
+    <form method="post">
+
+        <div class="form-group">
+            <label asp-for="DestinationAccount">Destination Account</label>
+            <input class="form-control" asp-for="DestinationAccount" />
+            <span class="field-validation-error" asp-validation-for="DestinationAccount"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Amount">Amount</label>
+            <input class="form-control" asp-for="Amount" />
+            <span class="field-validation-error" asp-validation-for="Amount"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Transfer</button>
+    </form>
+
+</div>
 

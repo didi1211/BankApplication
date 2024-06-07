@@ -1,22 +1,229 @@
-html {
-  font-size: 14px;
+
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
 }
 
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+.background {
+    display: flex;
+    flex-direction: column;
+    background-image: url('../img/bg-masthead.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+header {
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+   
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+.navbar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+   
 }
 
-body {
-  margin-bottom: 60px;
+    .navbar a {
+        color: white;
+        text-decoration: none;
+        margin: 0 10px;
+        transition: color 0.3s ease;
+       
+    }
+
+        .navbar a:hover {
+            color: rebeccapurple;
+        }
+
+  
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+}
+
+footer {
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+button {
+    border-radius: 8px;
+    border: 1px, solid;
+    border-color: gray;
+    padding: 5px;
+    background-color: rebeccapurple;
+    color: white ;
+        transition: color 0.3s ease;
+}
+
+form {
+    display: grid;
+    justify-content: center;
+    align-items: center;
+}
+
+.form-group {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding-bottom: 10px;
+}
+
+    .form-group label {
+        grid-row: 1;
+        padding-top: 5px;
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .form-group input {
+        grid-row: 2;
+        border-radius: 8px;
+        border: 1px, solid;
+        border-color: gray;
+        padding: 10px;
+    }
+
+
+
+button {
+    border-radius: 8px;
+    border: 1px, solid;
+    border-color: gray;
+    padding: 5px;
+    background-color: rebeccapurple;
+    color: white;
+    transition: color 0.3s ease;
+}
+
+
+.customerPageInfo
+{
+    display: flex;
+    text-align: left;
+    
+}
+.customerPage {
+    background: rgba(0, 0, 0, 0.9);
+}
+
+
+    .account-link {
+        color: rebeccapurple;
+        text-decoration: none;
+
+    }
+
+
+.account-link:hover{
+    text-decoration:underline;
+}
+
+
+.btn-primary,
+.btn-secondary {
+    background-color: #6a1b9a;
+    border-radius: 10px;
+    border: none;
+    color: white;
+    padding: 10px;
+    transition: background-color 0.3s, transform 0.3s;
+    text-decoration: none;
+}
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+        background-color: #4a0072;
+    }
+
+
+.AccountPage {
+    background-color: white;
+    margin-top: 50px;
+    margin-bottom: 30px;
+    padding-right: 100px;
+    padding-left: 100px;
+    padding-bottom: 30px;
+    text-align: center;
+    border-radius: 5px;
+   
+}
+
+#transactions{
+    text-align: center;
+    gap: 50px;
+}
+
+
+.AccountText {
+    display: flex;
+    gap: 20px;
+    text-align: center;
+}
+
+.AccountIcons {
+    display: flex;
+    gap: 20px;
+    text-align: center;
+   
+}
+
+.bx-money-withdraw, .bx-plus-circle, .bx-money {
+    border: solid 1px rebeccapurple;
+    background-color: rebeccapurple;
+    color: white;
+    padding: 5px;
+    border-radius: 8px;
+  
+}
+
+
+
+    .TransactionList th,
+    .TransactionList td {
+        border-bottom: 1px solid #dee2e6;
+        padding: 8px;
+        vertical-align: top; 
+    }
+
+    .TransactionList th {
+       
+        text-align: center;
+        font-weight: bold;
+    }
+
+
+    .TransactionList tbody tr:hover {
+        background-color: #e9ecef;
+    }
+
+.statistics{
+    display:flex;
+    gap: 30px;
+}
+
+
+form {
+    display: grid;
+    justify-content: center;
+    align-items: center;
 }

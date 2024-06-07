@@ -4,38 +4,61 @@
     ViewData["Title"] = "Customer Details";
 }
 
-<h1>@Model.Customer.Givenname @Model.Customer.Surname</h1>
+<div class="container customerPage">
 
-<div>
    
-    <p><strong>Street Address:</strong> @Model.Customer.Streetaddress</p>
-    <p><strong>City:</strong> @Model.Customer.City</p>
-    <p><strong>Zipcode:</strong> @Model.Customer.Zipcode</p>
-    <p><strong>Country:</strong> @Model.Customer.Country</p>
-    <p><strong>Country Code:</strong> @Model.Customer.CountryCode</p>
-    <p><strong>National Id:</strong> @Model.Customer.NationalId</p>
-    <p><strong>Gender:</strong> @Model.Customer.Gender</p>
-    <p><strong>Birthday:</strong> @Model.Customer.Birthday</p>
-    <p><strong>Telephone Country Code:</strong> @Model.Customer.Telephonecountrycode</p>
-    <p><strong>Telephone Number:</strong> @Model.Customer.Telephonenumber</p>
-    <p><strong>Email Address:</strong> @Model.Customer.Emailaddress</p>
+    <div class="customerPageInfo">
+
+
+        <div class="customerPageInfo1">
+
+            <h1>@Model.Customer.Givenname @Model.Customer.Surname</h1>
+
+            <p><strong>Street Address:</strong> @Model.Customer.Streetaddress</p>
+            <p><strong>City:</strong> @Model.Customer.City</p>
+            <p><strong>Zipcode:</strong> @Model.Customer.Zipcode</p>
+            <p><strong>Country:</strong> @Model.Customer.Country</p>
+            <p><strong>Country Code:</strong> @Model.Customer.CountryCode</p>
+            <p><strong>National Id:</strong> @Model.Customer.NationalId</p>
+            <p><strong>Gender:</strong> @Model.Customer.Gender</p>
+            <p><strong>Birthday:</strong> @Model.Customer.Birthday</p>
+            <p><strong>Telephone Country Code:</strong> @Model.Customer.Telephonecountrycode</p>
+            <p><strong>Telephone Number:</strong> @Model.Customer.Telephonenumber</p>
+            <p><strong>Email Address:</strong> @Model.Customer.Emailaddress</p>
+
+
+        </div>
+
+
+        <div class="customerPageInfo2">
+
+            <h1>Customer Accounts</h1>
+
+
+
+            @foreach (var account in Model.Accounts)
+            {
+                <div>
+                    <a class="account-link" asp-page="/CustomerAccount" asp-route-id="@account.AccountId">
+                        <strong>Account Number:</strong> @account.AccountId
+                    </a>
+                    <p><strong>Balance:</strong> @account.Balance</p>
+                </div>
+            }
+
+
+
+        </div>
+
+        
+    </div>
+
+
+
+    <form class="customerPagebtn" asp-page="/Customers" method="get">
+        <button type="submit" class="btn btn-secondary">Back</button>
+    </form>
+   
+
 </div>
 
-
-<h1>Customer Accounts</h1>
-      
-
-
-@foreach (var account in Model.Accounts)
-{
-    <div>
-        <a asp-page="/CustomerAccount" asp-route-id="@account.AccountId">
-            <strong>Account Number:</strong> @account.AccountId
-        </a>
-        <p><strong>Balance:</strong> @account.Balance</p>
-    </div>
-}
-
-
-
-    <a asp-page="/Customers" class="btn btn-secondary">Back</a>

@@ -1,0 +1,30 @@
+﻿@page
+@model BankApplication.Pages.DebitModel
+@{
+    ViewData["Title"] = "Deposit";
+}
+
+<div class="container">
+
+    <h1>Deposit</h1>
+    <form method="post">
+        <div class="form-group">
+            <label asp-for="Amount">Amount</label>
+            <input class="form-control" asp-for="Amount" />
+            <span class="field-validation-error" asp-validation-for="Amount"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Date">Date</label>
+            <input class="form-control" asp-for="Date" type="date" />
+            <span class="field-validation-error" asp-validation-for="Date"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Comment">Comment</label>
+            <input class="form-control" asp-for="Comment" />
+            <span class="field-validation-error" asp-validation-for="Comment"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Deposit</button>
+    </form>
+
+</div>
+

@@ -4,46 +4,137 @@
     ViewData["Title"] = "Account Details";
 }
 
-<h1>Account Details</h1>
 
-<div>
-    <p><strong>Account Number:</strong> @Model.AccountId</p>
-    <p><strong>Balance:</strong> @Model.AccountBalance</p>
-</div>
+<div class="Container AccountPage">
 
-<h2>Transactions</h2>
 
-@if (Model.Transactions != null && Model.Transactions.Count > 0)
-{
-    <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Type</th>
-                    <th>Operation</th>
-                    <th>Amount</th>
-                    <th>Balance</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var transaction in Model.Transactions)
-                {
-                    <tr>
-                        <td>@transaction.Date</td>
-                        <td>@transaction.Type</td>
-                        <td>@transaction.Operation</td>
-                        <td>@transaction.Amount</td>
-                        <td>@transaction.Balance</td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+    <div class="AccountDetails">
+
+        <h1>Account Details</h1>
+
+        <div>
+            <div class="AccountText">
+                <p><strong>Account Number:</strong> @Model.AccountId</p>
+                <p><strong>Balance:</strong> @Model.AccountBalance</p>
+
+            </div>
+
+
+            <div class="AccountIcons">
+                
+
+                <td>
+                   
+                    <a asp-page="Credit" asp-route-accountId="@Model.AccountId"><i class='bx bx-money-withdraw'></i></a>
+                </td>
+                <td>
+                    
+                    <a asp-page="Debit" asp-route-accountId="@Model.AccountId"><i class='bx bx-plus-circle'></i></a>
+                </td>
+                <td>
+                  
+                    <a asp-page="Transaction" asp-route-accountId="@Model.AccountId"><i class='bx bx-money'></i></a>
+                </td>
+            </div>
+           
+
+
+        </div>
     </div>
-}
-else
-{
-    <p>No transactions found.</p>
-}
+    
 
-<a asp-page="/Customers" class="btn btn-secondary">Back</a>
+   <div class="TransactionList">
+
+        <h2>Transaction List</h2>
+
+        <div id="transactions">
+            @if (Model.Transactions != null && Model.Transactions.Count > 0)
+            {
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Operation</th>
+                                <th>Amount</th>
+                                <th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var transaction in Model.Transactions)
+                            {
+                                <tr>
+                                    <td>@transaction.Date</td>
+                                    <td>@transaction.Type</td>
+                                    <td>@transaction.Operation</td>
+                                    <td>@transaction.Amount</td>
+                                    <td>@transaction.Balance</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p>No transactions found.</p>
+            }
+        </div>
+
+      
+   </div>
+
+   <div class"Accountbtns">
+
+        <a asp-page="/Customers" class="btn btn-primary">Back</a>
+
+        <button id="load-more" class="btn btn-primary">Load More</button>
+
+        
+
+   </div>
+
+
+    
+
+
+
+
+</div>
+@section Scripts {
+    <script>
+        let page = 1;
+        const pageSize = 20;
+        const accountId = @Model.AccountId;
+
+        document.getElementById("load-more").addEventListener("click", function () {
+            loadTransactions();
+        });
+
+        function loadTransactions() {
+            fetch(`?handler=LoadMore&id=${accountId}&skip=${page * pageSize}&take=${pageSize}`)
+                .then(response => response.json())
+                .then(data => {
+                    const transactionsDiv = document.getElementById("transactions").getElementsByTagName("tbody")[0];
+                    data.forEach(transaction => {
+                        const row = document.createElement("tr");
+                        row.innerHTML = `
+                                    <td>${transaction.date}</td>
+                                    <td>${transaction.type}</td>
+                                    <td>${transaction.operation}</td>
+                                    <td>${transaction.amount}</td>
+                                    <td>${transaction.balance}</td>
+                                `;
+                        transactionsDiv.appendChild(row);
+                    });
+
+                    if (data.length < pageSize) {
+                        document.getElementById("load-more").style.display = "none";
+                    }
+
+                    page++;
+                });
+        }
+    </script>
+}

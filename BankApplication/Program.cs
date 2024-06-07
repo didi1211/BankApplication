@@ -28,11 +28,8 @@ builder.Services.AddTransient<ICustomerService, CustomerService>();
 // Lägg till min AccountService
 builder.Services.AddTransient<IAccountService, AccountService>();
 
-// Lägg till min ProductService
-
-
-
-
+// Lägg till min TransacionService
+builder.Services.AddTransient<ITransactionService, TransactionService>();
 
 
 var app = builder.Build();

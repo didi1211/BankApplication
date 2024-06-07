@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using BankApplication.BankAppData;
+using System.Linq;
 
 namespace BankApplication.Pages
 {
@@ -14,7 +15,7 @@ namespace BankApplication.Pages
             _dbContext = dbContext;
         }
 
-        public class TransactionModel
+        public class TransactionViewModel
         {
             public int TransactionId { get; set; }
             public DateOnly Date { get; set; }
@@ -29,7 +30,7 @@ namespace BankApplication.Pages
 
         public int AccountId { get; set; }
         public decimal AccountBalance { get; set; }
-        public List<TransactionModel> Transactions { get; set; } = new List<TransactionModel>();
+        public List<TransactionViewModel> Transactions { get; set; } = new List<TransactionViewModel>();
 
         public IActionResult OnGet(int id)
         {
@@ -45,10 +46,10 @@ namespace BankApplication.Pages
             AccountId = account.AccountId;
             AccountBalance = account.Balance;
 
-            
             Transactions = account.Transactions
                 .OrderByDescending(t => t.Date)
-                .Select(t => new TransactionModel
+                .Take(20) // Load initial 20 transactions
+                .Select(t => new TransactionViewModel
                 {
                     TransactionId = t.TransactionId,
                     Date = t.Date,
@@ -64,5 +65,27 @@ namespace BankApplication.Pages
             return Page();
         }
 
+        public IActionResult OnGetLoadMore(int id, int skip, int take = 20)
+        {
+            var transactions = _dbContext.Transactions
+                .Where(t => t.AccountId == id)
+                .OrderByDescending(t => t.Date)
+                .Skip(skip)
+                .Take(take)
+                .Select(t => new TransactionViewModel
+                {
+                    TransactionId = t.TransactionId,
+                    Date = t.Date,
+                    Type = t.Type,
+                    Operation = t.Operation,
+                    Amount = t.Amount,
+                    Balance = t.Balance,
+                    Symbol = t.Symbol,
+                    Bank = t.Bank,
+                    Account = t.Account
+                }).ToList();
+
+            return new JsonResult(transactions);
+        }
     }
 }

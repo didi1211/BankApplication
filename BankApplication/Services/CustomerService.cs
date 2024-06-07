@@ -20,9 +20,9 @@ namespace BankApplication.Services
                 query = query
                     .Where(c => c.Givenname.Contains(q) ||
                                 c.Surname.Contains(q) ||
-                                c.Streetaddress.Contains(q) ||
                                 c.City.Contains(q) ||
-                                c.NationalId.Contains(q));
+                                c.CustomerId.ToString().Contains(q));
+
             }
 
             if (sortColumn == "Givenname")
@@ -60,11 +60,19 @@ namespace BankApplication.Services
                 else if (sortOrder == "desc")
                     query = query.OrderByDescending(c => c.NationalId);
             }
+            else if (sortColumn == "CustomerId")
+            {
+                if (sortOrder == "asc")
+                    query = query.OrderBy(c => c.CustomerId);
+                else if (sortOrder == "desc")
+                    query = query.OrderByDescending(c => c.CustomerId);
+            }
+
 
             var pageSize = 50;
-            var firstItemIndex = (pageNo - 1) * pageSize;
+            var skipAmount = (pageNo - 1) * pageSize;
 
-            query = query.Skip(firstItemIndex).Take(pageSize);
+            query = query.Skip(skipAmount).Take(pageSize);
 
             return query.ToList();
         }
