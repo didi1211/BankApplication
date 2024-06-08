@@ -16,5 +16,8 @@ BankApplication is a web-based banking management system built with ASP.NET Core
 - SQL Server
 - Azure account
 
+- azure website link
+- https://razorcrudazure.azurewebsites.net/
+
 
    
