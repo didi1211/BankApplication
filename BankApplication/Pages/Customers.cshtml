@@ -24,7 +24,7 @@
             </div>
             <input type="hidden" name="sortColumn" value="@Model.SortColumn" />
             <input type="hidden" name="sortOrder" value="@Model.SortOrder" />
-            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="submit" class="btn btn-primary searchBtn">Search</button>
         </form>
 
         <table class="table">
@@ -160,11 +160,11 @@
                         <td>@cus.City</td>
                         <td>@cus.NationalId</td>
                         <td>
-                            <a asp-page="/CustomerPage" asp-route-id="@cus.CustomerId" class="btn btn-primary">View</a>
+                            <a asp-page="/CustomerPage" asp-route-id="@cus.CustomerId" class="btn btn-primary viewBtn">View</a>
                         </td>
                     </tr>
                 }
-                <tr>
+                <tr> 
                     <td colspan="7" class="text-center">
                         <div class="d-flex justify-content-between">
                             @if (Model.CurrentPage != 1)

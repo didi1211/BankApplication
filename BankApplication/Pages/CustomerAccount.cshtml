@@ -65,11 +65,11 @@
                             @foreach (var transaction in Model.Transactions)
                             {
                                 <tr>
-                                    <td>@transaction.Date</td>
-                                    <td>@transaction.Type</td>
-                                    <td>@transaction.Operation</td>
-                                    <td>@transaction.Amount</td>
-                                    <td>@transaction.Balance</td>
+                                    <td class="transactionColumn">@transaction.Date</td>
+                                    <td class ="transactionColumn">@transaction.Type</td>
+                                    <td class="transactionColumn">@transaction.Operation</td>
+                                    <td class="transactionColumn">@transaction.Amount</td>
+                                    <td class="transactionColumn">@transaction.Balance</td>
                                 </tr>
                             }
                         </tbody>
